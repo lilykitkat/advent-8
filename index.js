@@ -44,7 +44,7 @@ function draw() {
         ctx.fillRect(
             i * barWidth,
             canvas.height - height,
-            barWidth - 1,
+            barWidth +1 ,
             height
         );
     }
