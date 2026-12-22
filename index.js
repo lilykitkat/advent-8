@@ -37,8 +37,10 @@ function draw() {
     analyzer.getByteFrequencyData(data);
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    const barWidth = canvas.width / data.length;
-    for (let i = 0; i < data.length; i++) {
+    const maxFreq = 16000;
+    const count = Math.min(data.length, Math.ceil(maxFreq / (audioCtx.sampleRate / 2) * data.length));
+    const barWidth = canvas.width / count;
+    for (let i = 0; i < count; i++) {
         const height = (data[i]/255.0)*canvas.height;
         ctx.fillStyle = `hsl(${data[i] / 255 * 360}, 80%, 60%)`;
 
