@@ -22,7 +22,7 @@ audio.onplay = () => {
         source.connect(analyzer);
         analyzer.connect(audioCtx.destination);
 
-        analyzer.fftSize = 1024;
+        analyzer.fftSize = 256;
         analyzer.smoothingTimeConstant = smoothing.value;
         data = new Uint8Array(analyzer.frequencyBinCount);
 
@@ -35,8 +35,8 @@ smoothing.addEventListener('input',()=>{
     sval.innerText=parseFloat(smoothing.value).toFixed(2);
             analyzer.smoothingTimeConstant = smoothing.value;
 })
-dataGet=(o,i)=>{return data[i] || data[o]}
-rolling=10
+dataGet=(o,i)=>{return data[i] ?? data[o]}
+rolling=3
 dataRoll=(i)=>{
     let t=0
     for(let j=i-rolling;j<=i+rolling;j++){
