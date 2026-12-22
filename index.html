@@ -1,16 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <link rel="stylesheet" href="index.css">
-    <title>Audio Visualizer</title>
-</head>
-<body>
-    <input type="file" id="file" accept="audio/*">
-    <audio id="audio" controls></audio>
-    <canvas id="canvas" width="800" height="300"></canvas>
+    <head>
+        <meta charset="UTF-8">
+        <link rel="stylesheet" href="index.css">
+        <title>Audio Visualizer</title>
+    </head>
+    <body>
+        <div id="inputs">
+            <input type="file" id="file" accept="audio/*"><br>
+            <audio id="audio" controls></audio>
+        </div>
+            <canvas id="canvas" width="800" height="300"></canvas>
 
-    <script src="index.js">
-    </script>
-</body>
+        <script src="index.js">
+        </script>
+    </body>
 </html>

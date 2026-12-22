@@ -1,6 +1,9 @@
 const file = document.getElementById("file");
 const audio = document.getElementById("audio");
 const canvas = document.getElementById("canvas");
+resize= ()=>{canvas.width=window.innerWidth; canvas.height=window.innerHeight}
+window.addEventListener("resize",resize)
+resize()
 const ctx = canvas.getContext("2d");
 
 file.onchange = () => { 
@@ -34,11 +37,9 @@ function draw() {
     analyzer.getByteFrequencyData(data);
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-
     const barWidth = canvas.width / data.length;
-
     for (let i = 0; i < data.length; i++) {
-        const height = data[i];
+        const height = (data[i]/255.0)*canvas.height;
         ctx.fillStyle = `hsl(${data[i] / 255 * 360}, 80%, 60%)`;
 
         ctx.fillRect(
