@@ -4,6 +4,12 @@
     left: 10px;
     z-index: 2;
 }
+*{
+    font-family: "Atkinson Hyperlegible Next", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 300;
+    font-style: normal;
+}
 canvas{
     position: absolute;
     inset:0;
@@ -11,4 +17,12 @@ canvas{
 }
 body{
     overflow:hidden;
+    background-color:#000;
+    color:white;
+}
+input[type=range]{
+    transform: translate(0,40%)
+}
+audio{
+    margin: 3px;
 }

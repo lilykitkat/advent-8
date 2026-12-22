@@ -4,11 +4,15 @@
         <meta charset="UTF-8">
         <link rel="stylesheet" href="index.css">
         <title>Audio Visualizer</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
     </head>
     <body>
         <div id="inputs">
             <input type="file" id="file" accept="audio/*"><br>
-            <audio id="audio" controls></audio>
+            <audio id="audio" controls></audio><br>
+            smoothing: <input type="range" id="smoothing" min="0" max="1" value="0.9" step="any"> <span id="sval">0.9</span>
         </div>
             <canvas id="canvas" width="800" height="300"></canvas>
 

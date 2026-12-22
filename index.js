@@ -1,6 +1,4 @@
-const file = document.getElementById("file");
-const audio = document.getElementById("audio");
-const canvas = document.getElementById("canvas");
+const [file,audio,canvas,smoothing,sval] = ["file","audio","canvas","smoothing","sval"].map(document.getElementById.bind(document))
 resize= ()=>{canvas.width=window.innerWidth; canvas.height=window.innerHeight}
 window.addEventListener("resize",resize)
 resize()
@@ -24,8 +22,8 @@ audio.onplay = () => {
         source.connect(analyzer);
         analyzer.connect(audioCtx.destination);
 
-        analyzer.fftSize = 128;
-
+        analyzer.fftSize = 1024;
+        analyzer.smoothingTimeConstant = smoothing.value;
         data = new Uint8Array(analyzer.frequencyBinCount);
 
         draw()
@@ -33,6 +31,19 @@ audio.onplay = () => {
 
     audioCtx.resume();
 };
+smoothing.addEventListener('input',()=>{
+    sval.innerText=parseFloat(smoothing.value).toFixed(2);
+            analyzer.smoothingTimeConstant = smoothing.value;
+})
+dataGet=(o,i)=>{return data[i] || data[o]}
+rolling=10
+dataRoll=(i)=>{
+    let t=0
+    for(let j=i-rolling;j<=i+rolling;j++){
+        t+=dataGet(i,j)
+    }
+    return t/(rolling*2+1)
+}
 function draw() {
     analyzer.getByteFrequencyData(data);
 
@@ -41,8 +52,9 @@ function draw() {
     const count = Math.min(data.length, Math.ceil(maxFreq / (audioCtx.sampleRate / 2) * data.length));
     const barWidth = canvas.width / count;
     for (let i = 0; i < count; i++) {
-        const height = (data[i]/255.0)*canvas.height;
-        ctx.fillStyle = `hsl(${data[i] / 255 * 360}, 80%, 60%)`;
+        const d=dataRoll(i)
+        const height = (d/255.0)*canvas.height;
+        ctx.fillStyle = `hsl(${d / 255 * 360}, 80%, 60%)`;
 
         ctx.fillRect(
             i * barWidth,
